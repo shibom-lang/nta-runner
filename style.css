@@ -1,0 +1,274 @@
+/* ============================================================
+   NTA RUNNER — style.css (Full Screen Edition)
+   Shared by index.html (PWA) and popup.html (Extension)
+   ============================================================ */
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Root ---- */
+html, body {
+  width: 100%;
+  height: 100%;
+
+  /* Lock body so nothing scrolls while playing */
+  overflow: hidden;
+
+  /* Disable pull-to-refresh and overscroll bounce on mobile */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+
+  background: #1a1a2e;
+  font-family: 'Courier New', Courier, monospace;
+
+  /* Prevent text selection & blue tap flash on mobile */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- Game Wrapper — fills the full viewport ---- */
+#game-wrapper {
+  position: fixed;
+  inset: 0; /* top/right/bottom/left = 0 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* Respect iPhone notch / home indicator */
+  padding:
+    env(safe-area-inset-top,    0px)
+    env(safe-area-inset-right,  0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left,   0px);
+}
+
+/* ---- Game Container — canvas + CSS scrolling background ---- */
+#game-container {
+  position: relative;
+  overflow: hidden;
+
+  /* Background image — position is JS-controlled during gameplay   */
+  /* CSS animation runs only on the home screen (JS pauses it when  */
+  /* the game starts and takes over via backgroundPosition updates). */
+  background-image:    url('assets/bg.png');
+  background-repeat:   repeat-x;
+  background-size:     auto 100%;
+  background-position: 0 0;
+  animation: scrollBg 12s linear infinite;
+}
+
+/* Slow CSS scroll used only on home screen */
+@keyframes scrollBg {
+  from { background-position:    0 0; }
+  to   { background-position: -1200px 0; }
+}
+
+/* Freeze background on game over */
+#game-container.paused {
+  animation-play-state: paused;
+}
+
+/* ---- Canvas ---- */
+#gameCanvas {
+  display: block;
+  /* CRITICAL: Prevents accidental scroll/zoom while tapping on mobile */
+  touch-action: none;
+}
+
+/* ---- Score Board ---- */
+#score-board {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: clamp(12px, 3.5vw, 16px); /* scales with screen */
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 4px 10px;
+  border-radius: 6px;
+  z-index: 5;
+  text-shadow: 1px 1px 3px #000;
+  letter-spacing: 0.5px;
+  pointer-events: none; /* Clicks pass through to canvas */
+}
+
+/* ---- Game-Over Overlay ---- */
+#game-over-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.80);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Utility: hide any element */
+.hidden { display: none !important; }
+
+/* ---- Placard (Modi image + text) ---- */
+/*
+ * .placard-container: sized to a square so percentage offsets
+ * inside it always map 1-to-1 with the square 5.png image.
+ * The white sign in 5.png spans approximately:
+ *   left: 4%  →  right: 41%  (width ≈ 37%)
+ *   top:  3%  →  bottom: 31% (height ≈ 28%)
+ */
+.placard-container {
+  position:     relative;
+  /* Larger base so text is comfortably readable */
+  width:        clamp(220px, 52vw, 340px);
+  aspect-ratio: 1 / 1;   /* keeps the square 5.png proportional */
+}
+
+.placard-container img {
+  width:      100%;
+  height:     100%;
+  object-fit: contain;
+  display:    block;
+}
+
+#placard-text {
+  /* ---- Position: lock to the white placard area in 5.png ---- */
+  position: absolute;
+  top:      3%;    /* top edge of the white sign          */
+  left:     4%;    /* left edge of the white sign         */
+  width:    37%;   /* sign width  (4% → 41%)              */
+  height:   28%;   /* sign height (3% → 31%)              */
+
+  /* ---- Layout: centre text inside the box ---- */
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+
+  /* ---- Typography ---- */
+  font-size:    clamp(7px, 1.6vw, 11px);
+  font-weight:  bold;
+  text-align:   center;
+  color:        #111;
+  line-height:  1.25;
+
+  /* ---- Prevent overflow ---- */
+  overflow:       hidden;     /* clip anything that still escapes */
+  word-break:     break-word; /* force long words to wrap         */
+  overflow-wrap:  break-word;
+  padding:        2% 4%;      /* breathing room from sign border  */
+}
+
+/* ---- Restart Button ---- */
+#restart-btn {
+  margin-top: clamp(10px, 2vh, 18px);
+  padding:    clamp(10px, 2vh, 14px) clamp(20px, 5vw, 32px);
+  background: linear-gradient(135deg, #ff4757, #c0392b);
+  color:      #fff;
+  border:     none;
+  font-weight: bold;
+  font-size:  clamp(15px, 4vw, 20px);
+  font-family: 'Courier New', Courier, monospace;
+  border-radius: 10px;
+  cursor:     pointer;
+  box-shadow: 0 4px 20px rgba(255, 71, 87, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+  /* Large, easy-to-tap touch target */
+  min-width:  clamp(140px, 38vw, 180px);
+  min-height: 48px;
+}
+
+#restart-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255, 71, 87, 0.55); }
+#restart-btn:active { transform: scale(0.95); }
+
+/* ---- Mobile Tap Hint ---- */
+#tap-hint {
+  position: absolute;
+  bottom: clamp(12px, 3vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: clamp(10px, 2.5vw, 13px);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- PWA Install Banner ---- */
+#install-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 15, 40, 0.96);
+  color: rgba(255,255,255,0.9);
+  padding: 12px 16px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(11px, 2.8vw, 13px);
+  z-index: 100;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 92vw;
+}
+
+#install-btn {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+#install-btn:hover { background: #357abd; }
+
+#dismiss-btn {
+  background: transparent;
+  color: rgba(255,255,255,0.45);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   EXTENSION MODE — compact overrides for popup.html
+   Applied via <body class="extension-mode">
+   ============================================================ */
+body.extension-mode {
+  width:    410px;
+  height:   auto;
+  overflow: visible;
+  background: #222;
+}
+
+body.extension-mode #game-wrapper {
+  position: static;
+  padding:  5px;
+  height:   auto;
+}
+
+/* Hide PWA-only elements in extension */
+body.extension-mode #tap-hint,
+body.extension-mode #install-banner {
+  display: none !important;
+}

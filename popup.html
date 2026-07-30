@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTA Runner</title>
+  <!-- Shared stylesheet (extension overrides applied via .extension-mode class on body) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- .extension-mode triggers the compact extension overrides in style.css -->
+<body class="extension-mode">
+
+  <div id="game-wrapper">
+    <div id="game-container">
+
+      <!-- Score Board -->
+      <div id="score-board">
+        Score: <span id="score">0</span>
+        &nbsp;|&nbsp;
+        Best: <span id="highscore">0</span>
+      </div>
+
+      <!-- Game Canvas -->
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Game Over Overlay -->
+      <div id="game-over-overlay" class="hidden">
+        <div class="placard-container">
+          <img id="modi-img" src="assets/5.png" alt="Minister with Placard">
+          <div id="placard-text">"No comment."</div>
+        </div>
+        <button id="restart-btn">Try Again 🔄</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shared game logic (same file as PWA) -->
+  <script src="game.js"></script>
+</body>
+</html>

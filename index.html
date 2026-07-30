@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ======================================================
+       MOBILE VIEWPORT — Prevents zoom, sets full-screen feel
+  ====================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+        maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <!-- SEO & Description -->
+  <meta name="description" content="NTA Runner: A satirical endless runner game. Dodge paper leaks, cash bribes & Telegram forwards as Education Minister Dharmendra Pradhan!">
+  <title>NTA Runner – Dodge the Controversy!</title>
+
+  <!-- ======================================================
+       PWA META TAGS
+  ====================================================== -->
+  <!-- Android Chrome theme color -->
+  <meta name="theme-color" content="#1a1a2e">
+
+  <!-- iOS / Safari PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NTA Runner">
+
+  <!-- iOS Home Screen Icon -->
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <!-- Web App Manifest (PWA installability) -->
+  <link rel="manifest" href="webapp.manifest">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       GAME WRAPPER — centres the game on any screen size
+  ====================================================== -->
+  <div id="game-wrapper">
+
+    <!-- ===================================================
+         GAME CONTAINER — holds canvas + CSS scrolling bg
+    =================================================== -->
+    <div id="game-container">
+
+      <!-- Score Board (top-right of canvas) -->
+      <div id="score-board">
+        Score: <span id="score">0</span>
+        &nbsp;|&nbsp;
+        Best: <span id="highscore">0</span>
+      </div>
+
+      <!-- HTML5 Canvas — all gameplay is drawn here -->
+      <canvas id="gameCanvas" role="img" aria-label="NTA Runner Game Canvas"></canvas>
+
+      <!-- ================================================
+           GAME-OVER OVERLAY — appears 1.8s after collision
+      ================================================ -->
+      <div id="game-over-overlay" class="hidden" role="dialog" aria-label="Game Over">
+        <div class="placard-container">
+          <!-- Modi holding the blank placard (5.png) -->
+          <img id="modi-img" src="assets/5.png" alt="Minister holding a placard">
+          <!-- Dynamically injected excuse text -->
+          <div id="placard-text">"No comment."</div>
+        </div>
+        <!-- Restart button — clearly visible, large touch target -->
+        <button id="restart-btn" aria-label="Restart Game">Try Again 🔄</button>
+      </div>
+
+    </div><!-- /#game-container -->
+
+    <!-- Mobile hint below the canvas -->
+    <p id="tap-hint">TAP SCREEN or press SPACE to jump!</p>
+
+    <!-- ================================================
+         PWA INSTALL BANNER — shown via beforeinstallprompt
+    ================================================ -->
+    <div id="install-banner" class="hidden" role="banner">
+      <span>📱 Install for the best experience!</span>
+      <button id="install-btn">Add to Home Screen</button>
+      <button id="dismiss-btn" aria-label="Dismiss">✕</button>
+    </div>
+
+  </div><!-- /#game-wrapper -->
+
+  <!-- Game logic (shared with extension popup.html) -->
+  <script src="game.js"></script>
+
+</body>
+</html>
