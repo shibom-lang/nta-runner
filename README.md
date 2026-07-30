@@ -7,7 +7,7 @@
 ## 🎮 Play the Game
 
 Try it out directly in your browser:
-*(Link to live deployment - e.g., Netlify)*
+**[Play NTA Runner Now!](https://sage-torte-54f571.netlify.app/)**
 
 ## 🚀 Features
 
